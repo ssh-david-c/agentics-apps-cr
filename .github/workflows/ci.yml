@@ -1,0 +1,57 @@
+name: CI
+
+# Predicamos con el ejemplo: nuestro propio repo pasa por las mismas mallas
+# de seguridad que le vendemos al cliente. Corre en cada PR y push a main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # historial completo para escanear todos los commits
+      - name: Run gitleaks
+        run: |
+          VERSION=8.18.4
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
+          ./gitleaks detect --no-banner --redact --verbose
+
+  validate-schema:
+    name: Validar perfiles vs schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validar clients/_example contra el schema
+        run: |
+          npx -y -p ajv-cli@5 -p ajv-formats@2 -- ajv validate \
+            --spec=draft7 -c ajv-formats \
+            -s schemas/business-profile.schema.json \
+            -d "clients/_example/*.profile.json"
+
+  audit:
+    name: Auditar dependencias
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: npm audit (si ya existe package.json)
+        run: |
+          if [ -f package.json ]; then
+            npm audit --audit-level=high
+          else
+            echo "Sin package.json todavía (Fase 1) — se salta npm audit."
+          fi

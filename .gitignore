@@ -1,0 +1,40 @@
+# Secrets — NUNCA commitear
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+**/credentials.json
+
+# Datos reales de clientes (PII) — fuera del repo.
+# Regla: TODO lo de clients/ está fuera del repo, EXCEPTO el _example (datos ficticios).
+# Un perfil real lleva PII (WhatsApp, dirección) y NUNCA se commitea.
+clients/*
+!clients/.gitkeep
+!clients/_example/
+!clients/_example/**
+
+# Dependencias
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Build / deploy
+.next/
+dist/
+build/
+.vercel/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Reportes de seguridad con datos sensibles (code-review / pentest por cliente).
+# Viven en clients/<slug>/reports/ y ya quedan cubiertos por la regla clients/* de arriba.
+# Esta línea cubre además cualquier reporte local dentro del framework.
+framework/**/reports/*.local.*

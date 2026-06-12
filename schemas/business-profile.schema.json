@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agencia/schemas/business-profile.schema.json",
+  "title": "BusinessProfile",
+  "description": "Fuente de verdad de un cliente. Alimenta a todos los agentes. Ningun agente inventa datos: lo que falta se marca como TODO en notes.",
+  "type": "object",
+  "required": ["slug", "business", "services", "hours", "contact", "brand"],
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Identificador unico, kebab-case. Ej: barberia-el-patron"
+    },
+    "vertical": {
+      "type": "string",
+      "enum": ["barberia", "taller-mecanico", "consultorio", "salon-belleza", "otro"],
+      "description": "Rubro. Define la variante de plantilla."
+    },
+    "business": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "tagline": { "type": "string" },
+        "description": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "maps_url": { "type": "string", "format": "uri" },
+        "website": { "type": "string", "format": "uri", "description": "URL del negocio si ya tiene (gancho de intake 'dame tu link'). Fuente para extraer datos." }
+      }
+    },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Servicios con precio real. NUNCA inventar precios.",
+      "items": {
+        "type": "object",
+        "required": ["name", "price"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "price": {
+            "type": ["number", "null"],
+            "description": "Precio en la moneda de currency. Si no se conoce: null + nota TODO."
+          },
+          "currency": { "type": "string", "default": "CRC" },
+          "duration_min": { "type": ["integer", "null"], "description": "Duracion en minutos (para agendamiento). null si no se conoce." },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "hours": {
+      "type": "array",
+      "description": "Horario por dia.",
+      "items": {
+        "type": "object",
+        "required": ["day", "open", "close"],
+        "additionalProperties": false,
+        "properties": {
+          "day": { "type": "string", "enum": ["lun", "mar", "mie", "jue", "vie", "sab", "dom"] },
+          "open": { "type": "string", "description": "HH:MM 24h, o 'cerrado'" },
+          "close": { "type": "string", "description": "HH:MM 24h, o 'cerrado'" }
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "required": ["whatsapp"],
+      "additionalProperties": false,
+      "properties": {
+        "whatsapp": { "type": "string", "description": "Numero en formato internacional, ej +506..." },
+        "phone": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "instagram": { "type": "string" }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "required": ["tone"],
+      "additionalProperties": false,
+      "properties": {
+        "tone": {
+          "type": "string",
+          "enum": ["cercano", "formal", "juvenil", "premium"],
+          "description": "Tono de marca para web y bot."
+        },
+        "primary_color": { "type": "string", "description": "Hex, ej #1A1A1A" },
+        "logo_url": { "type": "string", "format": "uri" },
+        "photos": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" },
+          "description": "Fotos reales del local/trabajo. Sin fotos -> marcar TODO; no usar genericas."
+        }
+      }
+    },
+    "bot": {
+      "type": "object",
+      "description": "Config especifica del bot.",
+      "additionalProperties": false,
+      "properties": {
+        "booking_enabled": { "type": "boolean", "default": true },
+        "reminders_enabled": { "type": "boolean", "default": true },
+        "faqs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["q", "a"],
+            "additionalProperties": false,
+            "properties": {
+              "q": { "type": "string" },
+              "a": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "description": "Pendientes / TODOs detectados durante el intake.",
+      "items": { "type": "string" }
+    }
+  }
+}

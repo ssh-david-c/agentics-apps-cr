@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # GitHub Actions usadas en nuestros workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+
+  # NPM — se activa solo cuando exista package.json (Fase 2+).
+  # Dependabot lo ignora silenciosamente mientras no haya manifiesto.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"

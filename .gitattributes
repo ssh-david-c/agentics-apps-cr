@@ -1,0 +1,11 @@
+# Normalizar line endings: LF en el repo, sin importar el SO de cada persona.
+# Evita diffs ruidosos entre Windows / macOS / Linux.
+* text=auto eol=lf
+
+# Binarios: no tocar.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.pdf binary

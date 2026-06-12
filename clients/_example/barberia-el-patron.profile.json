@@ -1,0 +1,48 @@
+{
+  "slug": "barberia-el-patron",
+  "vertical": "barberia",
+  "business": {
+    "name": "Barbería El Patrón",
+    "tagline": "Tu corte, tu estilo, a tu hora",
+    "description": "Barbería clásica con cortes modernos en el centro. Atención personalizada.",
+    "address": "Avenida Central, contiguo a la farmacia",
+    "city": "San José",
+    "maps_url": "https://maps.google.com/?q=barberia+el+patron"
+  },
+  "services": [
+    { "name": "Corte clásico", "price": 6000, "currency": "CRC", "duration_min": 30 },
+    { "name": "Corte + barba", "price": 9000, "currency": "CRC", "duration_min": 45 },
+    { "name": "Afeitado a navaja", "price": 5000, "currency": "CRC", "duration_min": 30 },
+    { "name": "Corte niño", "price": 4500, "currency": "CRC", "duration_min": 25 }
+  ],
+  "hours": [
+    { "day": "lun", "open": "cerrado", "close": "cerrado" },
+    { "day": "mar", "open": "09:00", "close": "19:00" },
+    { "day": "mie", "open": "09:00", "close": "19:00" },
+    { "day": "jue", "open": "09:00", "close": "19:00" },
+    { "day": "vie", "open": "09:00", "close": "20:00" },
+    { "day": "sab", "open": "08:00", "close": "18:00" },
+    { "day": "dom", "open": "cerrado", "close": "cerrado" }
+  ],
+  "contact": {
+    "whatsapp": "+50688887777",
+    "instagram": "@barberiaelpatron"
+  },
+  "brand": {
+    "tone": "cercano",
+    "primary_color": "#1A1A1A",
+    "photos": []
+  },
+  "bot": {
+    "booking_enabled": true,
+    "reminders_enabled": true,
+    "faqs": [
+      { "q": "¿Atienden sin cita?", "a": "Sí, pero recomendamos agendar para no esperar." },
+      { "q": "¿Aceptan SINPE?", "a": "Sí, aceptamos SINPE Móvil y efectivo." }
+    ]
+  },
+  "notes": [
+    "TODO: el dueño aún no envió fotos reales del local (brand.photos vacío).",
+    "TODO: confirmar si hay segundo barbero para agendamiento en paralelo."
+  ]
+}
